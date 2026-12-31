@@ -1,0 +1,24 @@
+package @TEST_PACKAGE@.factory;
+
+import org.testcontainers.containers.ComposeContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
+
+import java.io.File;
+import java.util.Objects;
+
+import static @TEST_PACKAGE@.constant.IntegrationTestConstants.*;
+
+public final class IntegrationEnvironmentFactory {
+    private IntegrationEnvironmentFactory() {}
+
+    public static ComposeContainer create() {
+        var composeFile = new File(Objects.requireNonNull(
+                System.getProperty("it.compose.file"), "it.compose.file"));
+
+        return new ComposeContainer(composeFile)
+                .withLocalCompose(true)
+                .withExposedService(SERVICE_NAME, APPLICATION_PORT,
+                        Wait.forHttp(HEALTH_PATH).forStatusCode(200)
+                                .withStartupTimeout(STARTUP_TIMEOUT));
+    }
+}

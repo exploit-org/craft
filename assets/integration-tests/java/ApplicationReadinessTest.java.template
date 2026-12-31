@@ -1,0 +1,35 @@
+package @TEST_PACKAGE@.functional;
+
+import org.junit.jupiter.api.Test;
+import org.testcontainers.containers.ComposeContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse.BodyHandlers;
+
+import static @TEST_PACKAGE@.constant.IntegrationTestConstants.*;
+import static @TEST_PACKAGE@.factory.IntegrationEnvironmentFactory.create;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@Testcontainers
+class ApplicationReadinessTest {
+    @Container
+    static final ComposeContainer environment = create();
+
+    @Test
+    void applicationRespondsOnItsReadinessEndpoint() throws Exception {
+        var endpoint = new URI("http", null,
+                environment.getServiceHost(SERVICE_NAME, APPLICATION_PORT),
+                environment.getServicePort(SERVICE_NAME, APPLICATION_PORT), HEALTH_PATH, null, null);
+        var request = HttpRequest.newBuilder(endpoint).timeout(REQUEST_TIMEOUT).GET().build();
+
+        try (var client = HttpClient.newBuilder().connectTimeout(REQUEST_TIMEOUT).build()) {
+            var response = client.send(request, BodyHandlers.discarding());
+
+            assertEquals(200, response.statusCode());
+        }
+    }
+}

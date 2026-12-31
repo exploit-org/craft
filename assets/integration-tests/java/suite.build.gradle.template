@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation testFixtures(project(':integration-tests'))
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(@JAVA_VERSION@)
+    }
+}
+
+apply from: rootProject.file('integration-tests/gradle/container-tests.gradle')

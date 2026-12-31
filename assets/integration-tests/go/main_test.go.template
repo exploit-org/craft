@@ -1,0 +1,46 @@
+//go:build integration
+
+package functional
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"os"
+	"testing"
+	"time"
+
+	"@MODULE@/integration/environment"
+)
+
+var application *environment.Environment
+
+func TestMain(m *testing.M) {
+	ctx := context.Background()
+
+	started, err := environment.Start(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	application = started
+
+	code := m.Run()
+	if err := application.Stop(ctx); err != nil {
+		log.Fatal(err)
+	}
+	os.Exit(code)
+}
+
+func TestApplicationRespondsOnItsReadinessEndpoint(t *testing.T) {
+	client := http.Client{Timeout: 5 * time.Second}
+
+	response, err := client.Get(application.URL + environment.HealthPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer response.Body.Close()
+
+	if response.StatusCode != http.StatusOK {
+		t.Fatalf("status %d", response.StatusCode)
+	}
+}

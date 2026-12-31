@@ -1,0 +1,13 @@
+package @TEST_PACKAGE@.constant;
+
+import java.time.Duration;
+
+public final class IntegrationTestConstants {
+    public static final String SERVICE_NAME = "application-1";
+    public static final int APPLICATION_PORT = @APPLICATION_PORT@;
+    public static final String HEALTH_PATH = "@HEALTH_PATH@";
+    public static final Duration STARTUP_TIMEOUT = Duration.ofMinutes(2);
+    public static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(5);
+
+    private IntegrationTestConstants() {}
+}

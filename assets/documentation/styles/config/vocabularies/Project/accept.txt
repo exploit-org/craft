@@ -1,0 +1,14 @@
+API
+OpenAPI
+JSON
+HTTP
+HTTPS
+Gradle
+JVM
+DTOs
+Javadoc
+Testcontainers
+bubblewrap
+lockdown
+releaseGate
+subpackages

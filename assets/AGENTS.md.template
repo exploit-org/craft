@@ -1,0 +1,18 @@
+# Project rules
+
+<!-- Keep the lines that apply to this application. -->
+
+- Read `GUARANTEES.yaml` before a feature. State the affected entries. Update them afterwards.
+- Structure: roles are folders (@ROLES@), use cases are subfolders. Create a role only when the application
+  has that role.
+- `Controller -> Operation Owner -> Executing Service`. A method marked with an owner is
+  called only by that owner.
+  When the build reports a call past the owner, call the owner.
+- An effect that must not happen twice is stored as an intent first. A missing answer is reconciled, never
+  repeated.
+- Every network endpoint requires authentication unless it is listed in `constant/public-endpoints`.
+- Write functional, security and property tests for each affected guarantee.
+- Search for an existing helper, validator or client before adding one.
+- `@CHECK_COMMAND@` must pass before a task is complete.
+- Ask before: adding a second owner, removing an owner mark, adding a public endpoint, narrowing a claim, removing an
+  entry, deleting, skipping or loosening a test named as evidence, disabling a check, adding a dependency.

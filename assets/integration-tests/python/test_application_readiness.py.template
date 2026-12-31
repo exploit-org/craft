@@ -1,0 +1,6 @@
+import urllib.request
+
+
+def test_application_responds_on_its_readiness_endpoint(application_url: str) -> None:
+    with urllib.request.urlopen(f"{application_url}@HEALTH_PATH@", timeout=5) as response:
+        assert response.status == 200

@@ -1,0 +1,22 @@
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+from testcontainers.compose import DockerCompose
+
+COMPOSE_DIRECTORY = Path(__file__).parent / "docker"
+SERVICE_NAME = "application"
+APPLICATION_PORT = @APPLICATION_PORT@
+HEALTH_PATH = "@HEALTH_PATH@"
+STARTUP_TIMEOUT_SECONDS = 120
+
+
+@pytest.fixture(scope="session")
+def application_url() -> Iterator[str]:
+    with DockerCompose(COMPOSE_DIRECTORY, compose_file_name="docker-compose.yml") as environment:
+        host = environment.get_service_host(SERVICE_NAME, APPLICATION_PORT)
+        port = environment.get_service_port(SERVICE_NAME, APPLICATION_PORT)
+        url = f"http://{host}:{port}"
+        environment.wait_for(f"{url}{HEALTH_PATH}", timeout=STARTUP_TIMEOUT_SECONDS)
+
+        yield url

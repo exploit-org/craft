@@ -1,0 +1,70 @@
+//go:build integration
+
+// Package environment starts the application with everything it needs.
+package environment
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+
+	"github.com/testcontainers/testcontainers-go/modules/compose"
+	"github.com/testcontainers/testcontainers-go/wait"
+)
+
+const (
+	composeFile     = "../docker/docker-compose.yml"
+	serviceName     = "application"
+	applicationPort = "@APPLICATION_PORT@/tcp"
+	HealthPath      = "@HEALTH_PATH@"
+	startupTimeout  = 2 * time.Minute
+)
+
+// Environment is a running application. Stop removes it with its volumes.
+type Environment struct {
+	URL  string
+	Stop func(context.Context) error
+}
+
+// Start returns when the application answers on its readiness endpoint.
+func Start(ctx context.Context) (*Environment, error) {
+	stack, err := compose.NewDockerComposeWith(compose.WithStackFiles(composeFile))
+	if err != nil {
+		return nil, fmt.Errorf("read compose file: %w", err)
+	}
+	stop := func(ctx context.Context) error {
+		return stack.Down(ctx, compose.RemoveOrphans(true), compose.RemoveVolumes(true))
+	}
+
+	ready := wait.NewHTTPStrategy(HealthPath).WithPort(applicationPort).WithStartupTimeout(startupTimeout)
+	if err := stack.WaitForService(serviceName, ready).Up(ctx, compose.Wait(true)); err != nil {
+		return nil, errors.Join(fmt.Errorf("start environment: %w", err), stop(ctx))
+	}
+
+	url, err := address(ctx, stack)
+	if err != nil {
+		return nil, errors.Join(err, stop(ctx))
+	}
+
+	return &Environment{URL: url, Stop: stop}, nil
+}
+
+func address(ctx context.Context, stack compose.ComposeStack) (string, error) {
+	container, err := stack.ServiceContainer(ctx, serviceName)
+	if err != nil {
+		return "", err
+	}
+
+	host, err := container.Host(ctx)
+	if err != nil {
+		return "", err
+	}
+
+	port, err := container.MappedPort(ctx, applicationPort)
+	if err != nil {
+		return "", err
+	}
+
+	return fmt.Sprintf("http://%s:%s", host, port.Port()), nil
+}

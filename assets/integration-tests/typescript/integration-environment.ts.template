@@ -1,0 +1,30 @@
+import { fileURLToPath } from 'node:url';
+import { DockerComposeEnvironment, Wait, type StartedDockerComposeEnvironment } from 'testcontainers';
+import type { TestProject } from 'vitest/node';
+
+const COMPOSE_DIRECTORY = fileURLToPath(new URL('../docker/', import.meta.url));
+const SERVICE_NAME = 'application-1';
+const APPLICATION_PORT = @APPLICATION_PORT@;
+const HEALTH_PATH = '@HEALTH_PATH@';
+const STARTUP_TIMEOUT_MS = 120_000;
+
+let environment: StartedDockerComposeEnvironment | undefined;
+
+export async function setup(project: TestProject): Promise<void> {
+  environment = await new DockerComposeEnvironment(COMPOSE_DIRECTORY, 'docker-compose.yml')
+    .withWaitStrategy(SERVICE_NAME, Wait.forHttp(HEALTH_PATH, APPLICATION_PORT).withStartupTimeout(STARTUP_TIMEOUT_MS))
+    .up();
+
+  const application = environment.getContainer(SERVICE_NAME);
+  project.provide('applicationUrl', `http://${application.getHost()}:${application.getMappedPort(APPLICATION_PORT)}`);
+}
+
+export async function teardown(): Promise<void> {
+  await environment?.down();
+}
+
+declare module 'vitest' {
+  export interface ProvidedContext {
+    applicationUrl: string;
+  }
+}

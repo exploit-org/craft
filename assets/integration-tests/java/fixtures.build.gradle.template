@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+    id 'java-test-fixtures'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testFixturesApi platform('org.junit:junit-bom:@JUNIT_VERSION@')
+    testFixturesApi 'org.junit.jupiter:junit-jupiter'
+    testFixturesApi platform('org.testcontainers:testcontainers-bom:@TESTCONTAINERS_VERSION@')
+    testFixturesApi 'org.testcontainers:testcontainers'
+    testFixturesApi 'org.testcontainers:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(@JAVA_VERSION@)
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
