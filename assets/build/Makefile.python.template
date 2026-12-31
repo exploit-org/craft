@@ -1,0 +1,17 @@
+.PHONY: verify-security build test check
+
+verify-security:
+	node tools/craft/bin/craft.js check .
+
+build: verify-security
+	uv sync --locked
+	uv run ruff check .
+	uv run mypy src tests
+	uv build
+
+test: build
+	uv run pytest tests --ignore=tests/integration --junitxml=reports/unit.xml
+
+check: test
+	uv run pytest tests/integration/functional --junitxml=reports/functional.xml
+	node tools/craft/bin/craft.js check . --results reports

@@ -1,0 +1,20 @@
+/** A call past an operation owner stops the build before anything is compiled. */
+def verifySecurity = tasks.register('verifySecurity', Exec) {
+    group = 'verification'
+    description = 'Checks who calls protected operations and whether guarantees have their tests.'
+    workingDir rootDir
+    commandLine 'node', 'tools/craft/bin/craft.js', 'check', '.'
+}
+
+allprojects {
+    tasks.withType(AbstractCompile).configureEach {
+        dependsOn verifySecurity
+    }
+}
+
+tasks.register('verifyGuarantees', Exec) {
+    group = 'verification'
+    description = 'Checks that the tests named in GUARANTEES.yaml ran and passed.'
+    workingDir rootDir
+    commandLine 'node', 'tools/craft/bin/craft.js', 'check', '.', '--results', 'build/test-results'
+}

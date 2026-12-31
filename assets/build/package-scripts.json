@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "verify:security": "node tools/craft/bin/craft.js check .",
+    "lint": "eslint . --max-warnings 0",
+    "prebuild": "npm run verify:security",
+    "build": "tsc -p tsconfig.build.json",
+    "predev": "npm run verify:security",
+    "dev": "tsx watch src/main.ts",
+    "test": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/unit.xml",
+    "test:functional": "vitest run --config vitest.integration.config.ts",
+    "check": "npm run lint && npm run build && npm test && npm run test:functional && npm run verify:security -- --results reports"
+  }
+}

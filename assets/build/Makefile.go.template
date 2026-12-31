@@ -1,0 +1,15 @@
+.PHONY: verify-security build test check
+
+verify-security:
+	node tools/craft/bin/craft.js check .
+
+build: verify-security
+	go build ./...
+
+test: build
+	go vet ./...
+	go run gotest.tools/gotestsum@v1.13.0 --junitfile reports/unit.xml -- -race ./...
+
+check: test
+	go run gotest.tools/gotestsum@v1.13.0 --junitfile reports/functional.xml -- -tags integration ./integration/functional/...
+	node tools/craft/bin/craft.js check . --results reports
