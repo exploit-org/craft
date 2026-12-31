@@ -1,0 +1,257 @@
+{
+  "constructorNames": [],
+  "import": [
+    {
+      "kind": "import_header",
+      "pattern": "$IMPORT"
+    }
+  ],
+  "type": [
+    {
+      "any": [
+        {
+          "kind": "class_declaration"
+        },
+        {
+          "kind": "object_declaration"
+        }
+      ],
+      "has": {
+        "kind": "type_identifier",
+        "pattern": "$NAME"
+      }
+    }
+  ],
+  "supertype": [
+    {
+      "kind": "delegation_specifier",
+      "pattern": "$TYPE"
+    }
+  ],
+  "function": [
+    {
+      "kind": "function_declaration",
+      "has": {
+        "kind": "simple_identifier",
+        "pattern": "$NAME"
+      },
+      "any": [
+        {
+          "has": {
+            "any": [
+              {
+                "kind": "user_type"
+              },
+              {
+                "kind": "nullable_type"
+              }
+            ],
+            "pattern": "$RETURN"
+          }
+        },
+        {
+          "not": {
+            "has": {
+              "any": [
+                {
+                  "kind": "user_type"
+                },
+                {
+                  "kind": "nullable_type"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "kind": "function_declaration",
+      "all": [
+        {
+          "has": {
+            "kind": "simple_identifier",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "kind": "receiver_type",
+            "pattern": "$TYPE"
+          }
+        }
+      ]
+    }
+  ],
+  "call": [
+    {
+      "kind": "call_expression",
+      "has": {
+        "nthChild": 1,
+        "pattern": "$CALLEE"
+      }
+    }
+  ],
+  "reference": [
+    {
+      "kind": "callable_reference",
+      "pattern": "$CALLEE"
+    }
+  ],
+  "binding": [
+    {
+      "any": [
+        {
+          "kind": "class_parameter"
+        },
+        {
+          "kind": "parameter"
+        }
+      ],
+      "all": [
+        {
+          "has": {
+            "kind": "simple_identifier",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "any": [
+              {
+                "kind": "user_type"
+              },
+              {
+                "kind": "nullable_type"
+              }
+            ],
+            "pattern": "$TYPE"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "property_declaration",
+      "has": {
+        "kind": "variable_declaration",
+        "all": [
+          {
+            "has": {
+              "kind": "simple_identifier",
+              "pattern": "$NAME"
+            }
+          },
+          {
+            "has": {
+              "any": [
+                {
+                  "kind": "user_type"
+                },
+                {
+                  "kind": "nullable_type"
+                }
+              ],
+              "pattern": "$TYPE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "property_declaration",
+      "all": [
+        {
+          "has": {
+            "kind": "variable_declaration",
+            "has": {
+              "kind": "simple_identifier",
+              "pattern": "$NAME"
+            }
+          }
+        },
+        {
+          "has": {
+            "any": [
+              {
+                "kind": "call_expression"
+              },
+              {
+                "kind": "navigation_expression"
+              },
+              {
+                "kind": "elvis_expression"
+              },
+              {
+                "kind": "as_expression"
+              },
+              {
+                "kind": "simple_identifier"
+              }
+            ],
+            "pattern": "$INIT"
+          }
+        }
+      ]
+    }
+  ],
+  "loop": [
+    {
+      "kind": "for_statement",
+      "all": [
+        {
+          "has": {
+            "kind": "variable_declaration",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "any": [
+              {
+                "kind": "simple_identifier"
+              },
+              {
+                "kind": "navigation_expression"
+              },
+              {
+                "kind": "call_expression"
+              }
+            ],
+            "pattern": "$COLLECTION"
+          }
+        }
+      ]
+    }
+  ],
+  "constant": [
+    {
+      "kind": "property_declaration",
+      "all": [
+        {
+          "has": {
+            "kind": "variable_declaration",
+            "has": {
+              "kind": "simple_identifier",
+              "pattern": "$NAME"
+            }
+          }
+        },
+        {
+          "has": {
+            "any": [
+              {
+                "kind": "string_literal"
+              },
+              {
+                "kind": "additive_expression"
+              }
+            ],
+            "pattern": "$VALUE"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "constructorNames": [
+    "__init__"
+  ],
+  "import": [
+    {
+      "any": [
+        {
+          "kind": "import_statement"
+        },
+        {
+          "kind": "import_from_statement"
+        }
+      ],
+      "pattern": "$IMPORT"
+    }
+  ],
+  "type": [
+    {
+      "kind": "class_definition",
+      "has": {
+        "field": "name",
+        "pattern": "$NAME"
+      }
+    }
+  ],
+  "supertype": [
+    {
+      "any": [
+        {
+          "kind": "identifier"
+        },
+        {
+          "kind": "attribute"
+        },
+        {
+          "kind": "subscript"
+        }
+      ],
+      "pattern": "$TYPE",
+      "inside": {
+        "kind": "argument_list",
+        "inside": {
+          "kind": "class_definition"
+        }
+      }
+    }
+  ],
+  "function": [
+    {
+      "kind": "function_definition",
+      "has": {
+        "field": "name",
+        "pattern": "$NAME"
+      }
+    }
+  ],
+  "call": [
+    {
+      "kind": "call",
+      "has": {
+        "field": "function",
+        "pattern": "$CALLEE"
+      }
+    }
+  ],
+  "reference": [
+    {
+      "any": [
+        {
+          "kind": "identifier"
+        },
+        {
+          "kind": "attribute"
+        }
+      ],
+      "pattern": "$CALLEE",
+      "inside": {
+        "kind": "argument_list"
+      }
+    }
+  ],
+  "binding": [
+    {
+      "kind": "typed_parameter",
+      "all": [
+        {
+          "has": {
+            "kind": "identifier",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "type",
+            "pattern": "$TYPE"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "typed_default_parameter",
+      "all": [
+        {
+          "has": {
+            "field": "name",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "type",
+            "pattern": "$TYPE"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "assignment",
+      "all": [
+        {
+          "has": {
+            "field": "left",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "right",
+            "any": [
+              {
+                "kind": "call"
+              },
+              {
+                "kind": "attribute"
+              },
+              {
+                "kind": "identifier"
+              }
+            ],
+            "pattern": "$INIT"
+          }
+        }
+      ]
+    }
+  ],
+  "loop": [
+    {
+      "kind": "for_statement",
+      "all": [
+        {
+          "has": {
+            "field": "left",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "right",
+            "pattern": "$COLLECTION"
+          }
+        }
+      ]
+    }
+  ],
+  "constant": [
+    {
+      "kind": "assignment",
+      "all": [
+        {
+          "has": {
+            "field": "left",
+            "kind": "identifier",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "right",
+            "any": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "binary_operator"
+              }
+            ],
+            "pattern": "$VALUE"
+          }
+        }
+      ]
+    }
+  ]
+}

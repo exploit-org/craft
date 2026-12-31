@@ -1,0 +1,234 @@
+{
+  "constructorNames": [],
+  "import": [
+    {
+      "kind": "import_declaration",
+      "pattern": "$IMPORT"
+    }
+  ],
+  "type": [
+    {
+      "any": [
+        {
+          "kind": "class_declaration"
+        },
+        {
+          "kind": "interface_declaration"
+        },
+        {
+          "kind": "record_declaration"
+        },
+        {
+          "kind": "enum_declaration"
+        }
+      ],
+      "has": {
+        "field": "name",
+        "pattern": "$NAME"
+      }
+    }
+  ],
+  "supertype": [
+    {
+      "any": [
+        {
+          "kind": "type_identifier"
+        },
+        {
+          "kind": "generic_type"
+        }
+      ],
+      "pattern": "$TYPE",
+      "inside": {
+        "any": [
+          {
+            "kind": "superclass"
+          },
+          {
+            "kind": "type_list",
+            "inside": {
+              "any": [
+                {
+                  "kind": "super_interfaces"
+                },
+                {
+                  "kind": "extends_interfaces"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "function": [
+    {
+      "kind": "method_declaration",
+      "all": [
+        {
+          "has": {
+            "field": "name",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "type",
+            "pattern": "$RETURN"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "constructor_declaration",
+      "has": {
+        "field": "name",
+        "pattern": "$NAME"
+      }
+    }
+  ],
+  "call": [
+    {
+      "kind": "method_invocation",
+      "not": {
+        "has": {
+          "field": "object",
+          "pattern": "$_"
+        }
+      },
+      "has": {
+        "field": "name",
+        "pattern": "$CALLEE"
+      }
+    },
+    {
+      "kind": "method_invocation",
+      "all": [
+        {
+          "has": {
+            "field": "object",
+            "pattern": "$RECEIVER"
+          }
+        },
+        {
+          "has": {
+            "field": "name",
+            "pattern": "$CALLEE"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "object_creation_expression",
+      "has": {
+        "field": "type",
+        "pattern": "$CALLEE"
+      }
+    }
+  ],
+  "reference": [
+    {
+      "kind": "method_reference",
+      "pattern": "$CALLEE"
+    }
+  ],
+  "binding": [
+    {
+      "kind": "formal_parameter",
+      "all": [
+        {
+          "has": {
+            "field": "name",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "type",
+            "pattern": "$TYPE"
+          }
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "kind": "field_declaration"
+        },
+        {
+          "kind": "local_variable_declaration"
+        }
+      ],
+      "all": [
+        {
+          "has": {
+            "field": "type",
+            "pattern": "$TYPE",
+            "not": {
+              "regex": "^var$"
+            }
+          }
+        },
+        {
+          "has": {
+            "field": "declarator",
+            "has": {
+              "field": "name",
+              "pattern": "$NAME"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "local_variable_declaration",
+      "has": {
+        "field": "declarator",
+        "all": [
+          {
+            "has": {
+              "field": "name",
+              "pattern": "$NAME"
+            }
+          },
+          {
+            "has": {
+              "field": "value",
+              "pattern": "$INIT"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "constant": [
+    {
+      "kind": "field_declaration",
+      "has": {
+        "field": "declarator",
+        "all": [
+          {
+            "has": {
+              "field": "name",
+              "pattern": "$NAME"
+            }
+          },
+          {
+            "has": {
+              "field": "value",
+              "any": [
+                {
+                  "kind": "string_literal"
+                },
+                {
+                  "kind": "binary_expression"
+                }
+              ],
+              "pattern": "$VALUE"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

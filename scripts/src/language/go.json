@@ -1,0 +1,196 @@
+{
+  "constructorNames": [],
+  "import": [
+    {
+      "kind": "import_spec",
+      "pattern": "$IMPORT"
+    }
+  ],
+  "type": [
+    {
+      "kind": "type_spec",
+      "has": {
+        "field": "name",
+        "pattern": "$NAME"
+      }
+    }
+  ],
+  "supertype": [
+    {
+      "any": [
+        {
+          "kind": "type_identifier"
+        },
+        {
+          "kind": "qualified_type"
+        }
+      ],
+      "pattern": "$TYPE",
+      "inside": {
+        "kind": "field_declaration",
+        "not": {
+          "has": {
+            "field": "name",
+            "kind": "field_identifier"
+          }
+        }
+      }
+    }
+  ],
+  "function": [
+    {
+      "any": [
+        {
+          "kind": "function_declaration"
+        },
+        {
+          "kind": "method_declaration"
+        }
+      ],
+      "has": {
+        "field": "name",
+        "pattern": "$NAME"
+      }
+    }
+  ],
+  "extension": [
+    {
+      "kind": "method_declaration",
+      "all": [
+        {
+          "has": {
+            "field": "name",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "receiver",
+            "has": {
+              "kind": "parameter_declaration",
+              "has": {
+                "field": "type",
+                "pattern": "$TYPE"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "call": [
+    {
+      "kind": "call_expression",
+      "has": {
+        "field": "function",
+        "pattern": "$CALLEE"
+      }
+    }
+  ],
+  "reference": [
+    {
+      "any": [
+        {
+          "kind": "identifier"
+        },
+        {
+          "kind": "selector_expression"
+        }
+      ],
+      "pattern": "$CALLEE",
+      "inside": {
+        "kind": "argument_list"
+      }
+    }
+  ],
+  "binding": [
+    {
+      "any": [
+        {
+          "kind": "parameter_declaration"
+        },
+        {
+          "kind": "field_declaration"
+        },
+        {
+          "kind": "var_spec"
+        }
+      ],
+      "all": [
+        {
+          "has": {
+            "field": "name",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "type",
+            "pattern": "$TYPE"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "short_var_declaration",
+      "all": [
+        {
+          "has": {
+            "field": "left",
+            "has": {
+              "kind": "identifier",
+              "nthChild": 1,
+              "pattern": "$NAME"
+            }
+          }
+        },
+        {
+          "has": {
+            "field": "right",
+            "has": {
+              "kind": "call_expression",
+              "nthChild": 1,
+              "pattern": "$INIT"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "constant": [
+    {
+      "any": [
+        {
+          "kind": "const_spec"
+        },
+        {
+          "kind": "var_spec"
+        }
+      ],
+      "all": [
+        {
+          "has": {
+            "field": "name",
+            "pattern": "$NAME"
+          }
+        },
+        {
+          "has": {
+            "field": "value",
+            "has": {
+              "any": [
+                {
+                  "kind": "interpreted_string_literal"
+                },
+                {
+                  "kind": "binary_expression"
+                }
+              ],
+              "pattern": "$VALUE"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

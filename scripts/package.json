@@ -1,0 +1,20 @@
+{
+  "name": "craft",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks who may call a protected operation, and whether the promises of a project still have their tests",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "craft": "bin/craft.js"
+  },
+  "dependencies": {
+    "@ast-grep/cli": "0.51.4",
+    "yaml": "2.9.1"
+  },
+  "scripts": {
+    "test": "CRAFT_CACHE=reports/cache node --test \"test/*.test.js\""
+  }
+}
